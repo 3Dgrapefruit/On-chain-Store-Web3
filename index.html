@@ -14,6 +14,7 @@
             <div class="entrance-container">
                 <div class="shop-wrapper">
                     <img src="assets/generic_red_roof_shop_1777183395561.png" alt="赤屋根の小さなお店" class="shop-image">
+                    <div class="open-24h-tag">🌙 24時間営業 ☀️</div>
                     <!-- The door acts as the login trigger -->
                     <button id="door-button" class="door-button" aria-label="お店に入る">🚪 入る</button>
                 </div>
@@ -32,16 +33,31 @@
                         <input type="email" id="email-input" placeholder="mail@example.com" required>
                         <button type="submit" class="primary-button">入店する</button>
                     </form>
-                    <p class="web3-hint">※将来的にウォレット接続（Web3）に対応予定です</p>
+                    <p class="web3-hint">※裏側でPolygonウォレットが自動生成されます</p>
                 </div>
             </div>
         </section>
-
         <!-- Interior Screen -->
         <section id="interior-screen" class="screen hidden">
             <div class="header">
-                <h2>赤屋根の小さなお店</h2>
-                <button id="logout-button" class="secondary-button">お店を出る</button>
+                <div class="shop-title-wrapper">
+                    <h2>赤屋根の小さなお店</h2>
+                    <div class="shop-tooltips">
+                        <button id="btn-store-intro" class="tooltip-btn">お店の紹介</button>
+                        <button id="btn-owner-profile" class="tooltip-btn">店主のプロフィール</button>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span id="user-email" class="user-email"></span>
+                        <span id="user-wallet" class="user-wallet" title="Polygon Network"></span>
+                    </div>
+                    <div class="user-tokens" id="user-tokens-btn" style="cursor: pointer;" data-tooltip="持っているポイントで購入できる商品だけを表示します。&#10;もう一度押すと元の画面に戻ります。">
+                        <span class="token-icon">🪙</span>
+                        <span id="token-balance">0</span> ポイント
+                    </div>
+                    <button id="logout-button" class="secondary-button">お店を出る</button>
+                </div>
             </div>
             <div class="interior-container">
                 <div class="shelf-background">
@@ -50,6 +66,39 @@
                 </div>
             </div>
         </section>
+        
+        <!-- Review Modal -->
+        <div id="review-modal" class="modal hidden">
+            <div class="modal-content review-modal-content">
+                <button id="close-review-modal" class="close-button">×</button>
+                <h3 id="review-product-name">商品の感想</h3>
+                
+                <div class="reviews-list-container">
+                    <ul id="reviews-list" class="reviews-list">
+                        <!-- Reviews injected here -->
+                    </ul>
+                </div>
+                
+                <div class="review-form-container" id="review-form-container">
+                    <h4>感想を書く（匿名）</h4>
+                    <form id="review-form">
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="5星">★</label>
+                            <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4星">★</label>
+                            <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3星">★</label>
+                            <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2星">★</label>
+                            <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1星">★</label>
+                        </div>
+                        <textarea id="review-text" placeholder="商品の感想を書いてね..." required></textarea>
+                        <button type="submit" class="primary-button">投稿する</button>
+                    </form>
+                </div>
+                
+                <div id="review-restriction-msg" class="hidden" style="text-align: center; padding: 15px; background-color: #f2e8d5; border-radius: 12px; border: 2px dashed #d1c0b0; color: #7a6352; font-weight: bold;">
+                    ※購入していただいた方はコメントが投稿できます
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Product Template -->
@@ -70,6 +119,7 @@
                 <p class="product-description"></p>
                 <div class="action-buttons-container">
                     <button class="preview-button hidden"></button>
+                    <button class="review-button">みんなの感想</button>
                     <button class="purchase-button">購入する</button>
                 </div>
             </div>
